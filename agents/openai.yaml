@@ -1,4 +1,4 @@
 interface:
   display_name: "门店忙碌解压vlog"
-  short_description: "门店忙碌解压vlog全流程剪辑、4K物理防抖、双语安全区硬门禁、全员顾客脱敏与剪映草稿标准"
-  default_prompt: "使用 $store-busy-satisfying-vlog 筛选或剪辑门店忙碌解压vlog素材，严格执行单班次叙事、全员顾客与儿童正脸虚化、4K FFT物理防抖、0% AI配音与True Peak≤-1.0 dBTP分幕混音、固化双语安全区硬断言字幕及统一时间轴剪映草稿，渲染前先与我确认结尾文案。"
+  short_description: "门店忙碌解压vlog全流程剪辑、动作闭环、精准小框脱敏、双语防重叠硬门禁与剪映草稿标准"
+  default_prompt: "使用 $store-busy-satisfying-vlog 筛选或剪辑门店忙碌解压vlog素材，严格执行动作完成落点切镜、零水镜、精准小框顾客/儿童脱敏（禁半屏糊墙、禁误糊主角与员工）、4K FFT物理防抖、全片语音防漏字幕、不间断精准开口闪避混音与-c:a copy无二次编码真峰值≤-1.0 dBTP、双语安全区与时间轴防重叠硬断言及从容收尾，渲染前先将开场标题、全部OS、真声字幕与结尾金句打包发我确认。"
