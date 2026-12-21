@@ -429,11 +429,13 @@ def stabilize_clip_50fps(
                     f"volume=0.72,alimiter=limit=0.891:attack=5:release=50:level=disabled,"
                     f"afade=t=in:st=0:d=0.02,afade=t=out:st={fade_out_st:.3f}:d=0.025"
                 )
+            audio_trim_s = float(post_ss[-1]) if post_ss else 0.0
+            af = f"atrim=start={audio_trim_s:.4f},asetpts=PTS-STARTPTS," + af
             mux = subprocess.run(
                 [
                     "ffmpeg", "-y", "-v", "error",
                     "-i", tmp_v,
-                    *pre_ss, "-i", src_path, *post_ss, "-t", f"{src_dur + 0.15:.4f}",
+                    *pre_ss, "-i", src_path,
                     "-map", "0:v:0", "-map", "1:a:0",
                     "-c:v", "copy", "-af", af, "-t", f"{actual_dur:.4f}",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
@@ -463,6 +465,20 @@ def stabilize_clip_50fps(
             )
             if mux.returncode != 0:
                 raise RuntimeError(f"Silent audio mux failed ({mux.returncode}): {mux.stderr.decode(errors='ignore')}")
+
+        # Mandatory post-mux verification: guarantee output clip actually contains a valid video stream
+        vchk = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height", "-of", "csv=p=0", out_clip,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            check=False,
+        )
+        if vchk.returncode != 0 or not vchk.stdout.strip():
+            raise RuntimeError(f"Post-mux verification failed: {out_clip} has no valid video stream!")
     finally:
         for proc in (dec, enc):
             if proc is not None and proc.poll() is None:
